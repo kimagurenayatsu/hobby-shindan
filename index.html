@@ -307,16 +307,7 @@
       <div class="actions">
         <button class="primary" id="runDiag">処方箋を出す</button>
         <button class="ghost" id="resetDiag">条件をリセット</button>
-        <button class="ghost" id="toggleJson">JSON入出力</button>
-      </div>
-
-      <div id="jsonDrawer" class="hidden">
-        <textarea id="jsonBox" class="io-area" placeholder="ここにHOBBIES配列JSONを貼り付けて読み込みできます"></textarea>
-        <div class="actions">
-          <button class="ghost" id="exportJson">現在のJSONを書き出し</button>
-          <button class="ghost" id="importJson">JSONを反映</button>
-          <button class="ghost" id="clearRejected">弾いた経験済み記録を戻す</button>
-        </div>
+        <button class="ghost" id="clearRejected">弾いた経験済み記録を戻す</button>
       </div>
     </section>
 
@@ -851,27 +842,6 @@
     document.getElementById("imgModal").addEventListener("click", e => {
       if (e.target.id === "imgModal") {
         document.getElementById("imgModal").classList.add("hidden");
-      }
-    });
-
-    document.getElementById("toggleJson").addEventListener("click", () => {
-      document.getElementById("jsonDrawer").classList.toggle("hidden");
-    });
-
-    document.getElementById("exportJson").addEventListener("click", () => {
-      document.getElementById("jsonBox").value = JSON.stringify(state.hobbies, null, 2);
-    });
-
-    document.getElementById("importJson").addEventListener("click", () => {
-      try {
-        const parsed = JSON.parse(document.getElementById("jsonBox").value);
-        if (!Array.isArray(parsed)) throw new Error("配列ではありません");
-        state.hobbies = parsed;
-        saveState();
-        updateProgress();
-        alert(`反映完了：${parsed.length}件`);
-      } catch (e) {
-        alert("JSONの読み込みに失敗しました: " + e.message);
       }
     });
 
