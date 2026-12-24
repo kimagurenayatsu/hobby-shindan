@@ -37,15 +37,6 @@
     }
     h1 { margin: 0; font-size: 1.55rem; letter-spacing: 0.02em; }
     .sub { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
-    .progress-pill {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.84rem;
-      color: var(--accent);
-      font-weight: 600;
-    }
     .wrap {
       max-width: 1020px;
       margin: 0 auto;
@@ -174,54 +165,119 @@
       margin-bottom: 16px;
     }
     .status-msg { font-size: 0.84rem; color: var(--accent); font-weight: 600; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
-    }
-    .card {
+    .followup-card {
       background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .card h3 { margin: 0; font-size: 1.08rem; }
-    .score {
+    .followup-badge {
+      display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .followup-q { margin: 0 0 6px; font-size: 1.2rem; }
+    .followup-choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .choice-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .choice-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .rx-hero {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 8px 24px rgba(30, 36, 33, 0.05);
+    }
+    .rx-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .rx-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin: 0 0 4px;
+    }
+    .rx-title { margin: 0; font-size: clamp(1.75rem, 5vw, 2.4rem); line-height: 1.2; }
+    .score {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .note {
-      margin: 0;
-      padding: 10px 12px;
-      border-left: 3px solid var(--accent);
+      margin: 0 0 14px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
       background: var(--bg);
-      font-size: 0.86rem;
-      border-radius: 0 8px 8px 0;
+      font-size: 1rem;
+      border-radius: 0 10px 10px 0;
     }
-    .meta { font-size: 0.82rem; color: var(--muted); }
-    .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .meta-pill {
+      background: var(--chip);
+      border-radius: 999px;
+      padding: 3px 11px;
+    }
+    .rx-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
     .reject-btn {
-      font-size: 0.8rem;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #fff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--warn);
+      background: var(--warn-soft);
       color: var(--warn);
       cursor: pointer;
+    }
+    .empty-rx {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
     }
     details.excluded-box {
       margin-top: 22px;
@@ -234,18 +290,6 @@
     .ex-list { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.88rem; }
     .ex-reason { color: var(--muted); font-size: 0.82rem; }
     .hidden { display: none; }
-    .io-area {
-      width: 100%;
-      min-height: 110px;
-      margin-top: 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
-      background: #fff;
-    }
-    /* 画像保存モーダル（長押し保存） */
     .img-modal {
       position: fixed;
       inset: 0;
@@ -285,7 +329,7 @@
   <header>
     <div>
       <h1>趣味、処方します</h1>
-      <p class="sub">NG上限つき除外 × 興味の順位付け × 診断後「経験済みはじき」 × 画像保存・共有</p>
+      <p class="sub">NG上限つき除外 × 興味の順位付け × 1件処方箋 × 画像保存・共有</p>
     </div>
   </header>
 
@@ -314,7 +358,7 @@
     <section id="resultSection" class="hidden">
       <div class="result-bar">
         <div>
-          <h2 style="margin:0;">今日の処方候補</h2>
+          <h2 style="margin:0;">今日の処方箋</h2>
           <p class="sub" id="resultSummary"></p>
         </div>
         <div class="actions" style="margin:0;">
@@ -323,14 +367,21 @@
         </div>
       </div>
 
-      <div class="share-bar">
+      <div id="followupCard" class="followup-card hidden">
+        <span class="followup-badge">候補が多いため追加質問（1問）</span>
+        <h3 class="followup-q" id="followupQuestion">今の気分に近いのはどれ？</h3>
+        <p class="hint" id="followupHint"></p>
+        <div class="followup-choices" id="followupChoices"></div>
+      </div>
+
+      <div id="shareBar" class="share-bar">
         <button class="primary" id="saveImageBtn">スマホ用画像で保存（PNG）</button>
         <button class="ghost" id="shareSnsBtn">SNSに共有</button>
         <button class="ghost" id="copyShareTextBtn">共有テキストをコピー</button>
         <span class="status-msg" id="shareStatus" role="status" aria-live="polite"></span>
       </div>
 
-      <div class="cards" id="resultCards"></div>
+      <div id="prescriptionSlot"></div>
 
       <details class="excluded-box" id="excludedBox" open>
         <summary id="excludedSummary">除外された趣味（0件）</summary>
@@ -350,6 +401,7 @@
 
   <script>
     const MAX_NG = 3;
+    const PAGE_URL = "https://kimagurenayatsu.github.io/hobby-shindan/";
 
     const NG_OPTIONS = [
       { id: "bugs", label: "虫が苦手" },
@@ -369,6 +421,13 @@
       { id: "share_talk", label: "共有・感想戦・空気感" },
       { id: "out_explore", label: "お出かけ・非日常・街歩き" },
       { id: "solo_pace", label: "ひとり・自分のペース" }
+    ];
+
+    const FOLLOWUP_CHOICES = [
+      { id: "solo_quiet", label: "ひとりで静かに没頭したい", matchInterests: ["solo_pace", "craft_hands"] },
+      { id: "story_immersion", label: "物語・推理・舞台の世界に入りたい", matchInterests: ["story_mystery", "music_sound"] },
+      { id: "out_air", label: "外に出て空気感や街歩きを味わいたい", matchInterests: ["out_explore", "share_talk"] },
+      { id: "sound_express", label: "音や表現で気分を動かしたい", matchInterests: ["music_sound", "craft_hands"] }
     ];
 
     const DEFAULT_HOBBIES = [
@@ -419,9 +478,17 @@
       { id: "dtm", name: "DTM・作曲", experience: "done", interests: ["music_sound", "craft_hands", "solo_pace"], ng: ["time_lock"], reason: "ミックスや打ち込みで時間が溶けやすい", note: "頭の中の音をそのまま設計図にできる。" }
     ];
 
-    const STORAGE_KEY = "hobby_rx_state_v2";
+    const STORAGE_KEY = "hobby_rx_state_v3";
     let state = loadState();
-    let lastResult = { candidates: [], excluded: [] };
+    let session = {
+      diagnosed: false,
+      prescribedIds: [],
+      current: null,
+      excluded: [],
+      needsFollowup: false,
+      followupChoice: null,
+      selectionMode: "single"
+    };
 
     function loadState() {
       try {
@@ -433,8 +500,7 @@
             ? raw.interestOrder
             : INTEREST_AXES.map(x => x.id),
           rejectedIds: Array.isArray(raw.rejectedIds) ? raw.rejectedIds : [],
-          showRejected: false,
-          diagnosed: false
+          showRejected: false
         };
       } catch {
         return {
@@ -442,8 +508,7 @@
           ngSelected: [],
           interestOrder: INTEREST_AXES.map(x => x.id),
           rejectedIds: [],
-          showRejected: false,
-          diagnosed: false
+          showRejected: false
         };
       }
     }
@@ -460,8 +525,6 @@
     function setStatus(msg) {
       document.getElementById("shareStatus").textContent = msg;
     }
-
-    function updateProgress() {}
 
     function renderNg() {
       const el = document.getElementById("ngList");
@@ -552,9 +615,13 @@
       return score;
     }
 
-    function computeResult() {
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function getEligibleCandidates() {
       const excluded = [];
-      const candidates = [];
+      const eligible = [];
 
       state.hobbies.forEach(h => {
         const hitNg = (h.ng || []).filter(id => state.ngSelected.includes(id));
@@ -565,12 +632,58 @@
         }
         const isRejected = state.rejectedIds.includes(h.id);
         if (isRejected && !state.showRejected) return;
-        candidates.push({ hobby: h, score: scoreHobby(h), rejected: isRejected });
+        eligible.push({ hobby: h, score: scoreHobby(h), rejected: isRejected });
       });
 
-      candidates.sort((a, b) => b.score - a.score);
-      lastResult = { candidates, excluded };
-      return lastResult;
+      eligible.sort((a, b) => b.score - a.score);
+      return { eligible, excluded };
+    }
+
+    function selectNextPrescription({ allowFollowup = true, excludePrescribed = true } = {}) {
+      const { eligible, excluded } = getEligibleCandidates();
+      session.excluded = excluded;
+
+      const pool = eligible.filter(item => {
+        if (item.rejected && !state.showRejected) return false;
+        if (excludePrescribed && session.prescribedIds.includes(item.hobby.id)) return false;
+        return true;
+      });
+
+      if (!pool.length) {
+        session.current = null;
+        session.needsFollowup = false;
+        session.selectionMode = "none";
+        return;
+      }
+
+      const maxScore = pool[0].score;
+      const topBand = pool.filter(item => item.score >= maxScore - 1);
+
+      if (allowFollowup && !session.followupChoice && topBand.length >= 5) {
+        session.needsFollowup = true;
+        session.current = null;
+        session.selectionMode = "followup";
+        return;
+      }
+
+      let targetPool = topBand;
+      if (session.followupChoice) {
+        const choice = FOLLOWUP_CHOICES.find(c => c.id === session.followupChoice);
+        if (choice) {
+          const narrowed = topBand.filter(item =>
+            (item.hobby.interests || []).some(id => choice.matchInterests.includes(id))
+          );
+          if (narrowed.length) targetPool = narrowed;
+        }
+      }
+
+      const picked = pickRandom(targetPool);
+      session.current = picked;
+      session.needsFollowup = false;
+      session.selectionMode = topBand.length > 1 ? "random_top" : "top_one";
+      if (!session.prescribedIds.includes(picked.hobby.id)) {
+        session.prescribedIds.push(picked.hobby.id);
+      }
     }
 
     function formatTodayJa() {
@@ -579,18 +692,23 @@
     }
 
     function buildShareText() {
-      const { candidates, excluded } = computeResult();
-      const active = candidates.filter(c => !c.rejected);
-      const top3 = active.slice(0, 3).map((c, i) => `${i + 1}. ${c.hobby.name}（${c.score}pt）`).join(" / ");
       const ngLabels = state.ngSelected.map(id => NG_OPTIONS.find(o => o.id === id)?.label).filter(Boolean);
       const topAxis = INTEREST_AXES.find(a => a.id === state.interestOrder[0])?.label || "";
+      if (!session.current) {
+        return [
+          "【趣味、処方します】",
+          `診断日: ${formatTodayJa()}`,
+          "条件に合う未処方候補が見つかりませんでした。",
+          PAGE_URL
+        ].join("\n");
+      }
+      const { hobby, score } = session.current;
       return [
         "【趣味、処方します】今日の処方箋",
         `診断日: ${formatTodayJa()}`,
+        `処方：${hobby.name}（マッチ ${score}pt）`,
         `1位興味: ${topAxis}｜NG除外: ${ngLabels.length ? ngLabels.join("・") : "なし"}`,
-        `上位候補: ${top3 || "該当なし"}`,
-        `除外: ${excluded.length}件 / はじき済み: ${state.rejectedIds.length}件`,
-        "https://kimagurenayatsu.github.io/hobby-shindan/"
+        PAGE_URL
       ].join("\n");
     }
 
@@ -616,10 +734,6 @@
     }
 
     function renderPrescriptionCanvas() {
-      const { candidates, excluded } = computeResult();
-      const active = candidates.filter(c => !c.rejected);
-      const topList = active.slice(0, 5);
-
       const width = 1080;
       const height = 1920;
       const canvas = document.createElement("canvas");
@@ -627,83 +741,77 @@
       canvas.height = height;
       const ctx = canvas.getContext("2d");
 
-      // 背景
       ctx.fillStyle = "#f4f1ea";
       ctx.fillRect(0, 0, width, height);
 
-      // メイン用紙
       ctx.fillStyle = "#fffdf9";
       ctx.fillRect(54, 60, width - 108, height - 120);
       ctx.strokeStyle = "#dbd5c8";
       ctx.lineWidth = 4;
       ctx.strokeRect(54, 60, width - 108, height - 120);
 
-      // ヘッダー帯
       ctx.fillStyle = "#1d5d52";
-      ctx.fillRect(54, 60, width - 108, 170);
+      ctx.fillRect(54, 60, width - 108, 180);
       ctx.fillStyle = "#ffffff";
       ctx.font = "700 54px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-      ctx.fillText("趣味、処方します", 104, 142);
+      ctx.fillText("趣味、処方します", 104, 146);
       ctx.font = "400 28px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
       ctx.fillStyle = "#e6f2ef";
-      ctx.fillText(`100ホビー診断カルテ`, 104, 194);
+      ctx.fillText("今日の処方箋（1件処方）", 104, 202);
       ctx.textAlign = "right";
-      ctx.fillText(`診断日：${formatTodayJa()}`, width - 104, 142);
+      ctx.fillText(`診断日：${formatTodayJa()}`, width - 104, 146);
       ctx.textAlign = "left";
 
-      // 条件サマリー
       const ngLabels = state.ngSelected.map(id => NG_OPTIONS.find(o => o.id === id)?.label).filter(Boolean);
       const topAxis = INTEREST_AXES.find(a => a.id === state.interestOrder[0])?.label || "";
-      let y = 300;
+
+      let y = 320;
       ctx.fillStyle = "#5f6862";
       ctx.font = "600 28px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-      ctx.fillText("処方条件", 104, y);
-      y += 46;
-      ctx.fillStyle = "#1e2421";
-      ctx.font = "500 32px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-      y = wrapText(ctx, `1位興味：${topAxis}`, 104, y, 870, 46);
-      y = wrapText(ctx, `除外NG：${ngLabels.length ? ngLabels.join(" / ") : "なし"}`, 104, y, 870, 46);
-      y += 18;
+      ctx.fillText(`1位興味：${topAxis}  ／  除外NG：${ngLabels.length ? ngLabels.join("・") : "なし"}`, 104, y);
 
-      // 処方候補カード（上位5件）
-      ctx.fillStyle = "#1d5d52";
-      ctx.font = "700 34px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-      ctx.fillText("今日の処方候補（TOP 5）", 104, y);
-      y += 30;
+      y += 70;
+      ctx.fillStyle = "#f9f7f2";
+      ctx.fillRect(104, y, width - 208, 980);
+      ctx.strokeStyle = "#1d5d52";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(104, y, width - 208, 980);
 
-      topList.forEach((item, idx) => {
-        const boxH = 190;
-        ctx.fillStyle = "#f9f7f2";
-        ctx.fillRect(104, y, width - 208, boxH);
-        ctx.strokeStyle = "#dbd5c8";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(104, y, width - 208, boxH);
-
+      const cur = session.current;
+      if (cur) {
         ctx.fillStyle = "#1d5d52";
-        ctx.font = "700 34px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-        ctx.fillText(`${idx + 1}. ${item.hobby.name}`, 132, y + 54);
-
-        ctx.fillStyle = "#5f6862";
-        ctx.font = "600 26px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-        ctx.fillText(`マッチ ${item.score}pt`, width - 310, y + 52);
+        ctx.font = "700 32px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+        ctx.fillText(`PRESCRIPTION  ｜  マッチ ${cur.score}pt`, 152, y + 86);
 
         ctx.fillStyle = "#1e2421";
-        ctx.font = "400 26px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-        wrapText(ctx, item.hobby.note || "", 132, y + 104, width - 264, 38);
+        ctx.font = "700 76px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+        const afterNameY = wrapText(ctx, cur.hobby.name, 152, y + 210, width - 304, 102);
 
-        y += boxH + 18;
-      });
+        ctx.fillStyle = "#1d5d52";
+        ctx.fillRect(152, afterNameY + 24, 140, 8);
 
-      // フッター統計
-      y += 26;
+        ctx.fillStyle = "#1e2421";
+        ctx.font = "400 38px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+        wrapText(ctx, cur.hobby.note || "", 152, afterNameY + 96, width - 304, 62);
+
+        const expLabel = cur.hobby.experience === "done" ? "経験あり" : "未経験";
+        ctx.fillStyle = "#5f6862";
+        ctx.font = "600 30px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+        ctx.fillText(`経験区分：${expLabel}`, 152, y + 910);
+      } else {
+        ctx.fillStyle = "#5f6862";
+        ctx.font = "600 38px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+        ctx.fillText("処方できる候補がありませんでした", 152, y + 220);
+      }
+
       ctx.fillStyle = "#9c3d22";
       ctx.font = "600 28px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
-      ctx.fillText(`除外済み：${excluded.length}件 ｜ はじいた経験済み：${state.rejectedIds.length}件`, 104, y);
+      ctx.fillText(`除外済み：${session.excluded.length}件 ｜ はじいた経験済み：${state.rejectedIds.length}件`, 104, 1560);
 
       ctx.fillStyle = "#5f6862";
       ctx.font = "400 26px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("https://kimagurenayatsu.github.io/hobby-shindan/", width / 2, height - 96);
+      ctx.fillText(PAGE_URL, width / 2, height - 96);
       ctx.textAlign = "left";
 
       return canvas;
@@ -711,10 +819,9 @@
 
     async function savePrescriptionImage() {
       const canvas = renderPrescriptionCanvas();
-      const dataUrl = canvas.toDataURL("image/png");
-      document.getElementById("imgModalPreview").src = dataUrl;
+      document.getElementById("imgModalPreview").src = canvas.toDataURL("image/png");
       document.getElementById("imgModal").classList.remove("hidden");
-      setStatus("画像を表示しました。長押しで保存できます");
+      setStatus("1件処方箋の画像を表示しました。長押しで保存できます");
     }
 
     async function copyShareText() {
@@ -757,50 +864,125 @@
       setStatus("テキストをコピーし、X投稿画面を開きました");
     }
 
+    function renderFollowup() {
+      const card = document.getElementById("followupCard");
+      const shareBar = document.getElementById("shareBar");
+      const slot = document.getElementById("prescriptionSlot");
+
+      if (!session.needsFollowup) {
+        card.classList.add("hidden");
+        shareBar.classList.remove("hidden");
+        return;
+      }
+
+      card.classList.remove("hidden");
+      shareBar.classList.add("hidden");
+      slot.innerHTML = "";
+
+      document.getElementById("followupQuestion").textContent = "最上位候補が多いため、今の気分に近いものを1つ選んでください";
+      document.getElementById("followupHint").textContent = "回答に合わせて候補を絞り込み、1つ処方します。";
+
+      const box = document.getElementById("followupChoices");
+      box.innerHTML = "";
+      FOLLOWUP_CHOICES.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = ch.label;
+        btn.addEventListener("click", () => {
+          session.followupChoice = ch.id;
+          selectNextPrescription({ allowFollowup: false, excludePrescribed: true });
+          renderResults();
+        });
+        box.appendChild(btn);
+      });
+    }
+
     function renderResults() {
       document.getElementById("diagPanel").classList.add("hidden");
       document.getElementById("resultSection").classList.remove("hidden");
 
-      const { candidates, excluded } = computeResult();
       const ngLabels = state.ngSelected.map(id => NG_OPTIONS.find(o => o.id === id)?.label).filter(Boolean);
+      const topAxis = INTEREST_AXES.find(a => a.id === state.interestOrder[0])?.label || "";
       document.getElementById("resultSummary").textContent =
-        `除外NG: ${ngLabels.length ? ngLabels.join(" / ") : "なし"} ｜ 1位興味: ${INTEREST_AXES.find(a => a.id === state.interestOrder[0])?.label} ｜ 候補 ${candidates.length}件`;
+        `診断日: ${formatTodayJa()} ｜ 除外NG: ${ngLabels.length ? ngLabels.join(" / ") : "なし"} ｜ 1位興味: ${topAxis}`;
 
-      const cards = document.getElementById("resultCards");
-      cards.innerHTML = candidates.map(({ hobby: h, score, rejected }) => `
-        <article class="card" style="${rejected ? "opacity:0.55;" : ""}">
-          <div class="card-top">
-            <h3>${h.name}</h3>
-            <span class="score">マッチ ${score}pt</span>
-          </div>
-          <blockquote class="note">${h.note || ""}</blockquote>
-          <div class="meta">経験区分: ${h.experience === "done" ? "経験あり (done)" : "未経験 (never)"}</div>
-          <div class="card-actions">
-            ${rejected
-              ? `<button class="reject-btn" data-restore="${h.id}">はじき解除</button>`
-              : `<button class="reject-btn" data-reject="${h.id}">経験済みなのではじく</button>`
+      renderFollowup();
+
+      const slot = document.getElementById("prescriptionSlot");
+      if (!session.needsFollowup) {
+        if (!session.current) {
+          slot.innerHTML = `
+            <div class="empty-rx">
+              <h3 style="margin:0 0 8px;">処方できる候補がありません</h3>
+              <p class="sub">すでに処方し終えたか、NG条件・はじき済みに該当しています。「弾いた経験済み記録を戻す」か条件変更をお試しください。</p>
+              <div class="actions" style="justify-content:center;">
+                <button type="button" class="ghost" id="resetPrescribedBtn">処方履歴をリセットして再抽選</button>
+              </div>
+            </div>
+          `;
+          slot.querySelector("#resetPrescribedBtn")?.addEventListener("click", () => {
+            session.prescribedIds = [];
+            session.followupChoice = null;
+            selectNextPrescription({ allowFollowup: true, excludePrescribed: true });
+            renderResults();
+          });
+        } else {
+          const { hobby, score, rejected } = session.current;
+          const modeNote = session.selectionMode === "random_top"
+            ? "最上位グループからランダム選出"
+            : "スコア最上位から選出";
+          slot.innerHTML = `
+            <article class="rx-hero">
+              <div class="rx-head">
+                <div>
+                  <p class="rx-kicker">TODAY'S PRESCRIPTION · ${modeNote}</p>
+                  <h3 class="rx-title">${hobby.name}</h3>
+                </div>
+                <span class="score">マッチ ${score}pt</span>
+              </div>
+              <blockquote class="note">${hobby.note || ""}</blockquote>
+              <div class="meta-row">
+                <span class="meta-pill">経験区分: ${hobby.experience === "done" ? "経験あり (done)" : "未経験 (never)"}</span>
+                <span class="meta-pill">処方済み: ${session.prescribedIds.length}件</span>
+                <span class="meta-pill">URL: ${PAGE_URL}</span>
+              </div>
+              <div class="rx-actions">
+                <button type="button" class="primary" id="otherRxBtn">他のを処方する</button>
+                ${rejected
+                  ? `<button type="button" class="ghost" id="restoreCurrentBtn">はじき解除</button>`
+                  : `<button type="button" class="reject-btn" id="rejectCurrentBtn">経験済みなのではじく</button>`
+                }
+              </div>
+            </article>
+          `;
+
+          slot.querySelector("#otherRxBtn")?.addEventListener("click", () => {
+            setStatus("");
+            selectNextPrescription({ allowFollowup: false, excludePrescribed: true });
+            renderResults();
+          });
+
+          slot.querySelector("#rejectCurrentBtn")?.addEventListener("click", () => {
+            if (!state.rejectedIds.includes(hobby.id)) {
+              state.rejectedIds.push(hobby.id);
+              saveState();
             }
-          </div>
-        </article>
-      `).join("");
+            setStatus(`「${hobby.name}」を経験済みとしてはじき、次点から再処方しました`);
+            selectNextPrescription({ allowFollowup: false, excludePrescribed: true });
+            renderResults();
+          });
 
-      cards.querySelectorAll("[data-reject]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.rejectedIds.push(btn.dataset.reject);
-          saveState();
-          renderResults();
-        });
-      });
-      cards.querySelectorAll("[data-restore]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.rejectedIds = state.rejectedIds.filter(id => id !== btn.dataset.restore);
-          saveState();
-          renderResults();
-        });
-      });
+          slot.querySelector("#restoreCurrentBtn")?.addEventListener("click", () => {
+            state.rejectedIds = state.rejectedIds.filter(id => id !== hobby.id);
+            saveState();
+            renderResults();
+          });
+        }
+      }
 
-      document.getElementById("excludedSummary").textContent = `除外された趣味（${excluded.length}件）`;
-      document.getElementById("excludedList").innerHTML = excluded.map(({ hobby: h, reason }) => `
+      document.getElementById("excludedSummary").textContent = `除外された趣味（${session.excluded.length}件）`;
+      document.getElementById("excludedList").innerHTML = session.excluded.map(({ hobby: h, reason }) => `
         <li><strong>${h.name}</strong> <span class="ex-reason">${reason}</span></li>
       `).join("") || `<li class="ex-reason">今回のNG条件で除外された趣味はありません。</li>`;
 
@@ -809,8 +991,11 @@
     }
 
     document.getElementById("runDiag").addEventListener("click", () => {
-      state.diagnosed = true;
+      session.diagnosed = true;
+      session.prescribedIds = [];
+      session.followupChoice = null;
       setStatus("");
+      selectNextPrescription({ allowFollowup: true, excludePrescribed: true });
       renderResults();
     });
 
@@ -829,6 +1014,9 @@
 
     document.getElementById("toggleDoneHide").addEventListener("click", () => {
       state.showRejected = !state.showRejected;
+      if (session.diagnosed && !session.needsFollowup) {
+        selectNextPrescription({ allowFollowup: false, excludePrescribed: false });
+      }
       renderResults();
     });
 
@@ -848,10 +1036,12 @@
     document.getElementById("clearRejected").addEventListener("click", () => {
       state.rejectedIds = [];
       saveState();
-      if (state.diagnosed) renderResults();
+      if (session.diagnosed) {
+        selectNextPrescription({ allowFollowup: false, excludePrescribed: false });
+        renderResults();
+      }
     });
 
-    updateProgress();
     renderNg();
     renderRank();
   </script>
