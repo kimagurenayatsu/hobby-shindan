@@ -287,7 +287,6 @@
       <h1>趣味、処方します</h1>
       <p class="sub">NG上限つき除外 × 興味の順位付け × 診断後「経験済みはじき」 × 画像保存・共有</p>
     </div>
-    <div class="progress-pill" id="progressPill">確定 45 / 100 枠（残り 55）</div>
   </header>
 
   <div class="wrap">
@@ -471,11 +470,7 @@
       document.getElementById("shareStatus").textContent = msg;
     }
 
-    function updateProgress() {
-      const total = state.hobbies.length;
-      const rem = Math.max(0, 100 - total);
-      document.getElementById("progressPill").textContent = `確定 ${total} / 100 枠（残り ${rem}）`;
-    }
+    function updateProgress() {}
 
     function renderNg() {
       const el = document.getElementById("ngList");
@@ -660,7 +655,7 @@
       ctx.fillText("趣味、処方します", 104, 142);
       ctx.font = "400 28px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
       ctx.fillStyle = "#e6f2ef";
-      ctx.fillText(`100ホビー診断カルテ ｜ 確定 ${state.hobbies.length}/100 枠`, 104, 194);
+      ctx.fillText(`100ホビー診断カルテ`, 104, 194);
       ctx.textAlign = "right";
       ctx.fillText(`診断日：${formatTodayJa()}`, width - 104, 142);
       ctx.textAlign = "left";
