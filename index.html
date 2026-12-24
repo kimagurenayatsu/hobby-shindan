@@ -269,6 +269,7 @@
     }
     .img-modal-title { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }
     .img-modal-note { margin: 0 0 14px; font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .img-modal.hidden { display: none !important; }
     .img-modal-preview {
       width: 100%;
       height: auto;
@@ -602,7 +603,8 @@
         `診断日: ${formatTodayJa()}`,
         `1位興味: ${topAxis}｜NG除外: ${ngLabels.length ? ngLabels.join("・") : "なし"}`,
         `上位候補: ${top3 || "該当なし"}`,
-        `除外: ${excluded.length}件 / はじき済み: ${state.rejectedIds.length}件`
+        `除外: ${excluded.length}件 / はじき済み: ${state.rejectedIds.length}件`,
+        "https://kimagurenayatsu.github.io/hobby-shindan/"
       ].join("\n");
     }
 
@@ -711,6 +713,12 @@
       ctx.fillStyle = "#9c3d22";
       ctx.font = "600 28px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
       ctx.fillText(`除外済み：${excluded.length}件 ｜ はじいた経験済み：${state.rejectedIds.length}件`, 104, y);
+
+      ctx.fillStyle = "#5f6862";
+      ctx.font = "400 26px system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("https://kimagurenayatsu.github.io/hobby-shindan/", width / 2, height - 96);
+      ctx.textAlign = "left";
 
       return canvas;
     }
